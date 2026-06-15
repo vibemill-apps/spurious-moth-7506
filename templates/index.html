@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMap – Real-Time Campus Study Spots</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="app">
+        <aside id="sidebar">
+            <header>
+                <h1>📚 StudyMap</h1>
+                <p>Real-time campus study spots</p>
+            </header>
+            <div id="filters">
+                <h3>Filters</h3>
+                <label for="noise-filter">Noise Level</label>
+                <select id="noise-filter">
+                    <option value="all">All</option>
+                    <option value="silent">Silent (<45 dB)</option>
+                    <option value="moderate">Moderate (45-60 dB)</option>
+                    <option value="social">Social (>60 dB)</option>
+                </select>
+
+                <label for="seats-filter">Min. Available Seats</label>
+                <input type="range" id="seats-filter" min="0" max="50" value="0" step="1">
+                <span id="seats-value">0</span>
+
+                <label>Outlet Density</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" class="outlet-filter" value="low" checked> Low</label>
+                    <label><input type="checkbox" class="outlet-filter" value="medium" checked> Medium</label>
+                    <label><input type="checkbox" class="outlet-filter" value="high" checked> High</label>
+                </div>
+
+                <button id="refresh-btn">🔄 Refresh Data Now</button>
+            </div>
+            <div id="spot-list">
+                <h3>Study Spots</h3>
+                <ul id="list"></ul>
+            </div>
+        </aside>
+        <main id="map-container">
+            <div id="map"></div>
+            <div id="toggle-heatmap" class="map-control">
+                <button id="heatmap-toggle" title="Toggle Heatmap">🔥 Heatmap On</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
